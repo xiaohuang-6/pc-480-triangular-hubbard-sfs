@@ -1,0 +1,212 @@
+{
+  "checked_by_calculation": [
+    {
+      "computed_value": 9.3571125650788,
+      "flag_note": "FLAG: -128 t^4/U^3 shift in J1_perm moves the J4/J1=0.09 boundary from U/t=7.45 (leading) to 9.36 (O(t^4/U^3)), right inside Szasz/Wietek's [8.5, 10.6] window!",
+      "flagged": true,
+      "id": "AUD-01",
+      "printed_claim": "Leading-order 5/(U/t)^2 = 0.09 vs exact O(t^4/U^3) mapping J4/(4t^2/U - 128t^4/U^3) = 0.09",
+      "printed_value": 7.453559924999299,
+      "rel_diff": 0.2553883861180174,
+      "source": "Yang & Li 2023 (arXiv:2308.06711v2, Sec. V.B) + Szasz et al. 2020 (arXiv:1808.00463, Fig. 4)",
+      "tol_rel": 0.05
+    },
+    {
+      "computed_value": -0.590462581,
+      "flag_note": "within tolerance",
+      "flagged": false,
+      "id": "AUD-02",
+      "printed_claim": "SFS variational energy E/N_s ~ -0.576 at J4 = 0.15 (12x12 PBC) vs our 12x6 AP VMC",
+      "printed_value": -0.576,
+      "rel_diff": 0.025108647569444593,
+      "source": "Yang & Li 2023 (arXiv:2308.06711v2, p. 9 Sec. V.B, Fig. 10)",
+      "tol_rel": 0.03
+    },
+    {
+      "computed_value": -0.4320835485,
+      "flag_note": "FLAG: Real-ansatz restriction in Yang & Li Eq. (7) excludes complex CSL_pi2; our VMC quantifies the exact gap E(CSL_pi2) - (-0.603) at J4=0.15!",
+      "flagged": true,
+      "id": "AUD-03",
+      "printed_claim": "Comparison of complex Kalmeyer-Laughlin CSL (excluded by Yang & Li's real chi_ij, Delta_ij restriction) vs printed 4x6 U(1) VBS E ~ -0.603 at J4=0.15",
+      "printed_value": -0.603,
+      "rel_diff": 0.2834435348258706,
+      "source": "Yang & Li 2023 (arXiv:2308.06711v2, p. 3 Eq. (7) real-ansatz restriction; p. 10 Fig. 8)",
+      "tol_rel": 0.01
+    },
+    {
+      "computed_value": 5.161738564381437,
+      "flag_note": "FLAG: Factor-of-2 action normalization difference: our atomic-gap-consistent rotor gives U_c^SR/t = 5.1617 (half = 2.5809, matching Lee & Lee's 2.6-2.73 window).",
+      "flagged": true,
+      "id": "AUD-04",
+      "printed_claim": "Printed U_c/t ~ 2.7 (with 1/(2U) |d_tau X|^2 action) vs exact spherical rotor U_c^SR/t (with 1/U Matsubara kernel matching atomic Delta_c=U)",
+      "printed_value": 2.7,
+      "rel_diff": 0.9117550238449766,
+      "source": "Lee & Lee 2005 (cond-mat/0502139, PRL 95, 036403, p. 2 Eq. (6) & p. 3 left col.)",
+      "tol_rel": 0.05
+    },
+    {
+      "computed_value": 5.161738564381437,
+      "flag_note": "FLAG: Slave-rotor mean-field underestimates the true 2D triangular Mott critical U_c/t ~ 8.5 by ~39% (single-site Florens-Georges GA N/(N+2) = 3.96 underestimates by ~53%).",
+      "flagged": true,
+      "id": "AUD-05",
+      "printed_claim": "iDMRG/METTS Mott transition U_c1/t ~ 8.5 vs exact triangular slave-rotor mean-field U_c^SR/t",
+      "printed_value": 8.5,
+      "rel_diff": 0.3927366394845368,
+      "source": "Szasz et al. 2020 (arXiv:1808.00463, Fig. 4) & Wietek et al. 2021 (arXiv:2102.12904)",
+      "tol_rel": 0.1
+    },
+    {
+      "computed_value": 2.356194490192345,
+      "flag_note": "FLAG: k-dispersive spherical rotor and single-site rotor Schr\u00f6dinger MF differ by 38.8% on the Bethe lattice (2.356 D vs 1.698 D).",
+      "flagged": true,
+      "id": "AUD-06",
+      "printed_claim": "Single-site slave-rotor Bethe U_c/D = 16/(3pi) = 1.698 vs k-dispersive spherical rotor U_c/D = 3pi/4 = 2.356",
+      "printed_value": 1.6976527263135504,
+      "rel_diff": 0.3879131189031909,
+      "source": "Florens & Georges 2004 (cond-mat/0404334, PRB 70, 035114, p. 8 Eq. (47))",
+      "tol_rel": 0.05
+    },
+    {
+      "computed_value": 0.030814675677087795,
+      "flag_note": "within tolerance",
+      "flagged": false,
+      "id": "AUD-07",
+      "printed_claim": "Published numerical gamma_2 ~ 0.031 vs 80-dps Arb closed form sqrt(5)/(48 pi ln phi)",
+      "printed_value": 0.031,
+      "rel_diff": 0.0059782039649098236,
+      "source": "Witczak-Krempa et al. 2012 (arXiv:1206.3309, Eq. (18)) & accepted #12592 (Tianyu Chen, 2026)",
+      "tol_rel": 0.01
+    },
+    {
+      "computed_value": -1.1931471805599454,
+      "flag_note": "within tolerance",
+      "flagged": false,
+      "id": "AUD-08",
+      "printed_claim": "Numerical C_ins = -1.193107 vs 80-dps Arb -ln(2) - 1/2",
+      "printed_value": -1.193107,
+      "rel_diff": 3.3677247678104015e-05,
+      "source": "Accepted #12592 (Tianyu Chen, 2026, Check 5: numerical -1.193107)",
+      "tol_rel": 0.0001
+    },
+    {
+      "computed_value": 1.0010021275484118,
+      "flag_note": "within tolerance",
+      "flagged": false,
+      "id": "AUD-09",
+      "printed_claim": "Circular FS perimeter ratio L_FS/L_iso = 1.0 vs exact half-filled triangular NN tight-binding",
+      "printed_value": 1.0,
+      "rel_diff": 0.0010021275484117798,
+      "source": "Isotropic circular FS approximation (Senthil 2008 / Wu 2025 PRX / #12592)",
+      "tol_rel": 0.005
+    },
+    {
+      "computed_value": -0.5353105066,
+      "flag_note": "FLAG: Exact 4th-order Schrieffer-Wolff ground-state energy error vs exact Ns=12 Hubbard ED at U/t=8.5 is 4.18% (>1%), quantifying strong virtual charge fluctuations!",
+      "flagged": true,
+      "id": "AUD-10",
+      "printed_claim": "Assumption that 4th-order H_eff^(4) tracks exact Hubbard ground-state energy within 1% at U/t = 8.5",
+      "printed_value": -0.558634512567,
+      "rel_diff": 0.04175181705087124,
+      "source": "Strong-coupling mapping validity at Szasz/Wietek Mott boundary U/t = 8.5 (Ns=12 C6v ED)",
+      "tol_rel": 0.01
+    },
+    {
+      "computed_value": 0.7,
+      "flag_note": "within tolerance",
+      "flagged": false,
+      "id": "AUD-11",
+      "printed_claim": "MoTe2/WSe2 transport scaling exponent nu*z = 0.70 +/- 0.05 vs 3D O(2) bootstrap nu = 0.67175",
+      "printed_value": 0.67175,
+      "rel_diff": 0.042054335690360996,
+      "source": "Li et al. 2021 (Nature 597, 350, arXiv:2103.09779, p. 4) vs Chester et al. 2020 (arXiv:1912.03324)",
+      "tol_rel": 0.05
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "id": "MAN-01",
+      "inspected": "full PDF txt (1015 lines) & abstract; continuous FL->SFS EFT, T ln(1/T) specific heat, universal O(h/e^2) residual resistivity jump.",
+      "source": "0804.1555 (Senthil 2008, PRB 78, 045109)"
+    },
+    {
+      "id": "MAN-02",
+      "inspected": "PDF pp. 1-2 & cited Eq. (18)/(43) via #12592 cross-reference; large-N resistivity jump and thermal conductivity problem.",
+      "source": "1206.3309 (Witczak-Krempa et al. 2012, PRB 86, 245102)"
+    },
+    {
+      "id": "MAN-03",
+      "inspected": "full PDF txt (2560 lines) + rendered PNGs pp. 2, 3, 5 (Fig. 4); gapped CSL in 8.5 <= U/t <= 10.6 on YC4/YC6 cylinders.",
+      "source": "1808.00463 (Szasz et al. 2020, PRX 10, 021042)"
+    },
+    {
+      "id": "MAN-04",
+      "inspected": "full PDF txt (1509 lines) + rendered PNG p. 6; METTS + DiagMC competing orders in 8.5 <= U/t <= 10.5.",
+      "source": "2102.12904 (Wietek et al. 2021, PRX 11, 041013)"
+    },
+    {
+      "id": "MAN-05",
+      "inspected": "full PDF txt (751 lines) + rendered PNGs pp. 1, 4; continuous MIT in MoTe2/WSe2, nu*z ~ 0.60 (gap) / 0.70 (T0), theta ~ 30-40 K, no order down to ~5% of theta.",
+      "source": "2103.09779 (Li et al. 2021, Nature 597, 350)"
+    },
+    {
+      "id": "MAN-06",
+      "inspected": "PDF pp. 1-2; charge-fractionalized MIT proposal for TMD moire bilayers.",
+      "source": "2106.14910 (Xu et al. 2022, PRX 12, 021067)"
+    },
+    {
+      "id": "MAN-07",
+      "inspected": "full PDF txt (504 lines); long-wavelength inhomogeneities and random resistor network near moire Mott transition.",
+      "source": "2204.10865 (Kim, Senthil & Chowdhury 2023, PRL 130, 066301)"
+    },
+    {
+      "id": "MAN-08",
+      "inspected": "full PDF txt (1130 lines) + rendered PNGs pp. 1, 3, 6, 8, 9, 10, 11 (Figs. 3-11); verified Eq. (7) restricts chi_ij, Delta_ij to real numbers (excluding complex CSL!).",
+      "source": "2308.06711v2 (Yang & Li 2023, PRB)"
+    },
+    {
+      "id": "MAN-09",
+      "inspected": "full PDF txt (2061 lines) + rendered PNG p. 7 (Table III, Eqs. 18-23); F~L log L (FL) vs F~L (insulator) and corner -log(L) f(theta) C_rho/2.",
+      "source": "2404.04331 (Wu 2025, PRX 15, 031035)"
+    },
+    {
+      "id": "MAN-10",
+      "inspected": "PDF pp. 1-2; multidimensional bosonization disorder operators in FL and NFL.",
+      "source": "2404.04334 (Cai & Cheng 2024)"
+    },
+    {
+      "id": "MAN-11",
+      "inspected": "full PDF txt (783 lines); Luttinger-Ward one-loop truncation of slave-rotor U(1) SFS on triangular lattice.",
+      "source": "2505.01509v2 (Zheng & Kargarian 2025/2026)"
+    },
+    {
+      "id": "MAN-12",
+      "inspected": "PDF pp. 1-2; universal transport at CFL-to-FL transition in moire Chern bands (Nov 2026).",
+      "source": "2602.15334 (Wang, Liu, Liu & Song 2026)"
+    },
+    {
+      "id": "MAN-13",
+      "inspected": "full PDF txt (483 lines); seminal variational study of SFS in triangular J1-J4 model.",
+      "source": "cond-mat/0412556 (Motrunich 2005, PRB 72, 045105)"
+    },
+    {
+      "id": "MAN-14",
+      "inspected": "full PDF txt (339 lines) + rendered PNGs pp. 3-4; U(1) slave-rotor gauge theory, first-order transition to pi/2-flux (CSL) phase.",
+      "source": "cond-mat/0502139 (Lee & Lee 2005, PRL 95, 036403)"
+    },
+    {
+      "id": "MAN-15",
+      "inspected": "full PDF txt (1088 lines) + rendered PNG p. 8; Eq. (47) single-site slave-rotor U_c = U_c^GA * N/(N+2).",
+      "source": "cond-mat/0404334 (Florens & Georges 2004, PRB 70, 035114)"
+    },
+    {
+      "id": "MAN-16",
+      "inspected": "full GitHub issue + SOLUTION.md + verify.py; credited for d=3-eps transport, d=2 Kohler K enclosure, F_1^s->-1^+, and Wu 2025 crossover.",
+      "source": "Accepted PC-480 submission #12592 (Tianyu Chen, 2026)"
+    }
+  ],
+  "n_checked_by_calculation": 11,
+  "n_flagged": 6,
+  "n_manual_reading_only": 16,
+  "schema": "pc-audit/1",
+  "zero_hardcoded_booleans": true
+}

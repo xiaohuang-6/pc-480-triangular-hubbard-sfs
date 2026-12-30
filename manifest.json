@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE-CODE": "bdf6ecba234c05c8d1157f47dd0a0bbab36cabc7b14d2459036dffe7d091ae84",
+    "LICENSE-DATA": "23af7d91df631eb9adadeea80434b1295af6d7895a279db7783fb9a80e585318",
+    "README.md": "bac25b40d92b13929d06fa8a2a767b7a297b8022e24622bd3cf5f069ee38f4e5",
+    "cpp/ed_hubbard_spin.cpp": "396fe470ac2d0d7c7cd771badce51031dfae7a60b273b00db00e0e95b8ce3fc0",
+    "cpp/vmc_triangular.cpp": "d10faf380210f060675ceeca32177b4bce0e666690a91f715bb32fe041d91a3b",
+    "data/audit_report.json": "81a0a1d20b5866da02a87c8fb64ad1bea1925f30f675ff1904e32553c3553371",
+    "data/ed_hubbard12.json": "5e91897591f3b9efd2dd6aceb1572f6bd9b798ba28138d6021e1e661fec37eb6",
+    "data/ed_spin_models.json": "408dc53d47f7d6a73228f5d94a18efba379d909d8f7266beeb05942bdfa3ecd7",
+    "data/results_t1.json": "751a03945e8ac821a6a926690b5cde851bc990bd348d70571809f25881f0f3df",
+    "data/results_t2.json": "3961e3573ed7a798bea5a20d447c17296652a11d1a621bbc2b1077aebedf2cd1",
+    "data/results_t3.json": "a18059eab0fe5d618849284a4fc77bd66a955b1b1d8433da1dfec846d92c429c",
+    "data/results_t4.json": "2f00337dd5f5872d2044d492fa081afa5496e72e3ecf6fe8683e5a919c620b29",
+    "data/vmc_results.json": "c8ba56d24684c9840c13c35d3f9e3fc583f49aaf0029af14d9e608a891c4dc6a",
+    "log.md": "f421b8da0b856b9820bf94a1027b40340ba280b10426cbf7f049b75f2bf29ce6",
+    "proof.md": "c77d591c9e1843aebb3a5566d7897e00263e093f7fa50752643767e4ecb443f6",
+    "scripts/audit_literature.py": "03c090cb6330ffc5f55d772deff155bf91d667cdcb8db72fba4ad29e159349fd",
+    "scripts/check_hygiene.py": "d6348900d8cb0c11d44d0c758e081978f523bb0a6f8bab84952cc258a5335517",
+    "scripts/prove_theorem_1.py": "4678605e2716d1f17ad645a01f77ced3427636f27a2937838124dea750af23aa",
+    "scripts/prove_theorem_2.py": "168a0272d86dbd105c0197bfc830a64cae21ddd58c77fc4723f83f086bd70f3b",
+    "scripts/prove_theorem_3.py": "cc1816968b825ca0e32df7e98bc8b26ce81af6d32473db91d0b34cbd24993c9a",
+    "scripts/prove_theorem_4.py": "37e8ccd5035f285cdf6be849ce0d97840b1a16561ae573a202657415623038be",
+    "scripts/tamper_tests.py": "09e17bb0d006d749dfba5fe27232efa7818821bb4a682c9fa9d219a45922e8a7",
+    "trace/events.jsonl": "afdec110de018991577d3911b272207364f5170e556ff3de549364cea961dd4c",
+    "verify.sh": "d04ff4949328a4b0a676281447b6bb565e1f17e870eb6d2f759cd1ff81ff5f43"
+  },
+  "schema": "pc-manifest/1"
+}
