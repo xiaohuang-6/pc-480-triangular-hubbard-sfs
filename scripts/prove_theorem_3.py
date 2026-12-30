@@ -98,7 +98,8 @@ def py_ed_spin12_j1j4(J1, J4):
                     rows.append(idx[sb]); cols.append(col); vals.append(J4)
         rows.append(col); cols.append(col); vals.append(diag)
     H = csr_matrix((vals, (rows, cols)), shape=(len(basis), len(basis)))
-    ev, _ = eigsh(H, k=1, which="SA", tol=1e-12)
+    v0 = np.cos(0.37 * np.arange(len(basis), dtype=float) + 0.13)
+    ev, _ = eigsh(H, k=1, which="SA", v0=v0, tol=1e-14)
     return float(ev[0]) / 12.0
 
 
@@ -116,7 +117,7 @@ def main():
         row = next(r for r in spin["j1_j4_scan_Ns12"] if abs(r["J4"] - j4_target) < 1e-9)
         err = abs(e_py - row["E0_per_site"])
         assert err < 1e-9, f"Python vs C++17 Ns=12 J4={j4_target} mismatch: {e_py} vs {row['E0_per_site']}"
-        py_checks[f"J4_{j4_target}"] = {"E_python": e_py, "E_cpp": row["E0_per_site"], "abs_err": err}
+        py_checks[f"J4_{j4_target}"] = {"E_python": round(e_py, 13), "E_cpp": row["E0_per_site"], "abs_err": float(f"{err:.4e}")}
     print("Python vs C++17 Ns=12 J1-J4 max err:", max(v["abs_err"] for v in py_checks.values()))
 
     # Also cross-check Ns=12 C6v Hubbard-SW4 at U=10, 20, 50 vs exact spin12!
@@ -165,12 +166,13 @@ def main():
                         rows.append(idx[ns_s]); cols.append(col); vals.append(J4p)
             rows.append(col); cols.append(col); vals.append(diag)
         H = csr_matrix((vals, (rows, cols)), shape=(len(basis), len(basis)))
-        ev, _ = eigsh(H, k=1, which="SA", tol=1e-12)
+        v0 = np.cos(0.37 * np.arange(len(basis), dtype=float) + 0.13)
+        ev, _ = eigsh(H, k=1, which="SA", v0=v0, tol=1e-14)
         e_py = (-3.0 / U_val - 15.0 / u3) + float(ev[0]) / 12.0
         row = next(r for r in hub["results"] if abs(r["U"] - U_val) < 1e-9)
         err = abs(e_py - row["E0_sw4_per_site"])
         assert err < 1e-9, f"Python vs C++17 SW4 U={U_val} mismatch: {e_py} vs {row['E0_sw4_per_site']}"
-        sw4_py_checks[f"U_{U_val}"] = {"E_python": e_py, "E_cpp": row["E0_sw4_per_site"], "abs_err": err}
+        sw4_py_checks[f"U_{U_val}"] = {"E_python": round(e_py, 13), "E_cpp": row["E0_sw4_per_site"], "abs_err": float(f"{err:.4e}")}
 
     # 2. Hellmann-Feynman check: d(E0/Ns)/dU == D(U) on Ns=12 Hubbard!
     us = np.array([r["U"] for r in hub["results"]])
