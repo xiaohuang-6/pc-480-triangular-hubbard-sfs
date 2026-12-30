@@ -151,6 +151,26 @@ def run_audit(root):
         "FLAG: discrepancy > 5%"
     )
 
+    # AUD-12: Known 4th-order couplings vs Cookmeyer, Motruk & Moore 2021 (arXiv:2103.07438v2, p. 4, citing MGY 1988)
+    k4_quad = float(t1["order_4_t4_over_U3_quad"]["K4_quad"])
+    add_check(
+        "AUD-12",
+        "Cookmeyer, Motruk & Moore 2021 (PRL 127, 087201, arXiv:2103.07438v2, p. 4; citing MacDonald-Girvin-Yoshioka PRB 37, 9753 (1988))",
+        "Known 4th-order ring coupling K4 (= their J4) = 80 t^4/U^3 (with J1=4-28/U^2, J2=J3=4/U^3 in Q4 basis)",
+        k4_quad, 80.0, 1e-12,
+        "FLAG: mismatch against arXiv:2103.07438v2 p. 4!"
+    )
+
+    # AUD-13: Known 4th-order J1_quad O(t^4/U^3) shift coefficient -28 vs -4*7 = -28 (arXiv:2103.07438v2, p. 4)
+    j1_q4 = float(t1["order_4_t4_over_U3_quad"]["J1"])
+    add_check(
+        "AUD-13",
+        "Cookmeyer, Motruk & Moore 2021 (arXiv:2103.07438v2, p. 4; MGY 1988)",
+        "Known 4th-order NN coefficient J1^(4)_quad = -4*7 = -28 t^4/U^3 (perm basis: -128 t^4/U^3)",
+        j1_q4, -28.0, 1e-12,
+        "FLAG: mismatch against arXiv:2103.07438v2 p. 4!"
+    )
+
     # Manual-reading-only entries (primary PDFs / PNGs opened outside repo)
     manual = [
         {"id": "MAN-01", "source": "0804.1555 (Senthil 2008, PRB 78, 045109)", "inspected": "full PDF txt (1015 lines) & abstract; continuous FL->SFS EFT, T ln(1/T) specific heat, universal O(h/e^2) residual resistivity jump."},
@@ -169,6 +189,7 @@ def run_audit(root):
         {"id": "MAN-14", "source": "cond-mat/0502139 (Lee & Lee 2005, PRL 95, 036403)", "inspected": "full PDF txt (339 lines) + rendered PNGs pp. 3-4; U(1) slave-rotor gauge theory, first-order transition to pi/2-flux (CSL) phase."},
         {"id": "MAN-15", "source": "cond-mat/0404334 (Florens & Georges 2004, PRB 70, 035114)", "inspected": "full PDF txt (1088 lines) + rendered PNG p. 8; Eq. (47) single-site slave-rotor U_c = U_c^GA * N/(N+2)."},
         {"id": "MAN-16", "source": "Accepted PC-480 submission #12592 (Tianyu Chen, 2026)", "inspected": "full GitHub issue + SOLUTION.md + verify.py; credited for d=3-eps transport, d=2 Kohler K enclosure, F_1^s->-1^+, and Wu 2025 crossover."},
+        {"id": "MAN-17", "source": "2103.07438v2 (Cookmeyer, Motruk & Moore 2021, PRL 127, 087201)", "inspected": "PDF + rendered PNG p. 4 (plus txt); verified exact printed 4th-order couplings J1=4(1-7t^2/U^2)t^2/U, J2=J3=4t^4/U^3, J4(K4)=80t^4/U^3 citing MacDonald-Girvin-Yoshioka PRB 37, 9753 (1988)."},
     ]
 
     n_flagged = sum(1 for c in checks if c["flagged"])

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-32 adversarial math, code, physics, and manifest SHA-256 tamper tests for PC-480.
+36 adversarial math, code, physics, and manifest SHA-256 tamper tests for PC-480.
 Every single mutated artifact or false physical claim MUST be rejected!
 """
 
@@ -37,6 +37,7 @@ def run_tamper_suite(root):
     t2 = json.load(open(os.path.join(root, "data", "results_t2.json")))
     t3 = json.load(open(os.path.join(root, "data", "results_t3.json")))
     t4 = json.load(open(os.path.join(root, "data", "results_t4.json")))
+    t5 = json.load(open(os.path.join(root, "data", "results_t5_repair.json")))
     aud = json.load(open(os.path.join(root, "data", "audit_report.json")))
 
     # --- Group A: Theorem 1 exact Schrieffer-Wolff mutations (1-8) ---
@@ -166,6 +167,31 @@ def run_tamper_suite(root):
     expect_reject("T30: PYTHONOPTIMIZE=1 refused with exit 2", lambda: _check_opt_refusal(root, [], {"PYTHONOPTIMIZE": "1"}))
     expect_reject("T31: manifest SHA-256 detects 1-byte tamper", lambda: _check_manifest_tamper(root))
     expect_reject("T32: hygiene rejects forbidden path leak", lambda: _check_leak_tamper(root))
+
+    # --- Group F: Theorem 5 iter-101 reviewer-repair integrity (33-36) ---
+    def valid_t5(d):
+        assert d["max_repair_vmc_drift"] < 1e-6
+        assert d["ed12_endpoint_max_su2_err"] < 1e-9
+        r09 = next(r for r in d["reproduced_4x6_u1_summary"] if abs(r["J4"] - 0.09) < 1e-9)
+        assert r09["real_4x6_E"] < r09["SFS_E"]
+        e0 = next(r for r in d["ed24_lambda_interp_U9357"] if abs(r["lambda"] - 0.0) < 1e-9)
+        e1 = next(r for r in d["ed24_lambda_interp_U9357"] if abs(r["lambda"] - 1.0) < 1e-9)
+        assert e1["dimer_max"] > 0.18 and e0["dimer_max"] > 0.18
+        assert d["reproduced_4x6_below_sfs_at_J4_015"] == (
+            next(r for r in d["reproduced_4x6_u1_summary"] if abs(r["J4"] - 0.15) < 1e-9)["real_4x6_E"]
+            < next(r for r in d["reproduced_4x6_u1_summary"] if abs(r["J4"] - 0.15) < 1e-9)["SFS_E"]
+        )
+        return True
+
+    assert valid_t5(t5)
+    for lbl, mut in [
+        ("T33: repair VMC drift exceeded", lambda d: d.__setitem__("max_repair_vmc_drift", 1e-2)),
+        ("T34: repair ED12 endpoint SU(2) violation", lambda d: d.__setitem__("ed12_endpoint_max_su2_err", 1e-3)),
+        ("T35: flip 4x6<SFS@0.15 honesty flag", lambda d: d.__setitem__("reproduced_4x6_below_sfs_at_J4_015", not d["reproduced_4x6_below_sfs_at_J4_015"])),
+        ("T36: wipe ED24 lam=1 dimer_max surge", lambda d: [r.__setitem__("dimer_max", 0.01) for r in d["ed24_lambda_interp_U9357"] if abs(r["lambda"] - 1.0) < 1e-9]),
+    ]:
+        c = copy.deepcopy(t5); mut(c)
+        expect_reject(lbl, lambda cc=c: not _safe_call(valid_t5, cc))
 
     print(f"TAMPER_SUITE={passed}/{total}")
     if passed != total:

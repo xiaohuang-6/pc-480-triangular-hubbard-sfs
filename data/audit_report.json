@@ -120,6 +120,28 @@
       "rel_diff": 0.042054335690360996,
       "source": "Li et al. 2021 (Nature 597, 350, arXiv:2103.09779, p. 4) vs Chester et al. 2020 (arXiv:1912.03324)",
       "tol_rel": 0.05
+    },
+    {
+      "computed_value": 80.0,
+      "flag_note": "within tolerance",
+      "flagged": false,
+      "id": "AUD-12",
+      "printed_claim": "Known 4th-order ring coupling K4 (= their J4) = 80 t^4/U^3 (with J1=4-28/U^2, J2=J3=4/U^3 in Q4 basis)",
+      "printed_value": 80.0,
+      "rel_diff": 0.0,
+      "source": "Cookmeyer, Motruk & Moore 2021 (PRL 127, 087201, arXiv:2103.07438v2, p. 4; citing MacDonald-Girvin-Yoshioka PRB 37, 9753 (1988))",
+      "tol_rel": 1e-12
+    },
+    {
+      "computed_value": -28.0,
+      "flag_note": "within tolerance",
+      "flagged": false,
+      "id": "AUD-13",
+      "printed_claim": "Known 4th-order NN coefficient J1^(4)_quad = -4*7 = -28 t^4/U^3 (perm basis: -128 t^4/U^3)",
+      "printed_value": -28.0,
+      "rel_diff": 0.0,
+      "source": "Cookmeyer, Motruk & Moore 2021 (arXiv:2103.07438v2, p. 4; MGY 1988)",
+      "tol_rel": 1e-12
     }
   ],
   "manual_reading_only": [
@@ -202,11 +224,16 @@
       "id": "MAN-16",
       "inspected": "full GitHub issue + SOLUTION.md + verify.py; credited for d=3-eps transport, d=2 Kohler K enclosure, F_1^s->-1^+, and Wu 2025 crossover.",
       "source": "Accepted PC-480 submission #12592 (Tianyu Chen, 2026)"
+    },
+    {
+      "id": "MAN-17",
+      "inspected": "PDF + rendered PNG p. 4 (plus txt); verified exact printed 4th-order couplings J1=4(1-7t^2/U^2)t^2/U, J2=J3=4t^4/U^3, J4(K4)=80t^4/U^3 citing MacDonald-Girvin-Yoshioka PRB 37, 9753 (1988).",
+      "source": "2103.07438v2 (Cookmeyer, Motruk & Moore 2021, PRL 127, 087201)"
     }
   ],
-  "n_checked_by_calculation": 11,
+  "n_checked_by_calculation": 13,
   "n_flagged": 6,
-  "n_manual_reading_only": 16,
+  "n_manual_reading_only": 17,
   "schema": "pc-audit/1",
   "zero_hardcoded_booleans": true
 }

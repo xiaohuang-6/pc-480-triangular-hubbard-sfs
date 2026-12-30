@@ -14,7 +14,7 @@ for arg in "$@"; do
 done
 
 export PYTHONDONTWRITEBYTECODE=1
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 FLINT_NUM_THREADS=1
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 TMPBIN="$(mktemp -d)"
@@ -36,8 +36,10 @@ echo "OPT_REFUSAL=PASS (-O:$RC_O, PYTHONOPTIMIZE=1:$RC_ENV)"
 echo "=== [2/7] Compile & selftest zero-warning ISO C++17 engines ==="
 g++ -std=c++17 -O2 -Wall -Wextra -Werror "$ROOT/cpp/ed_hubbard_spin.cpp" -o "$TMPBIN/ed_hubbard_spin"
 g++ -std=c++17 -O2 -Wall -Wextra -Werror "$ROOT/cpp/vmc_triangular.cpp" -o "$TMPBIN/vmc_triangular"
+g++ -std=c++17 -O2 -Wall -Wextra -Werror "$ROOT/cpp/vmc_repair_j1j4.cpp" -o "$TMPBIN/vmc_repair_j1j4"
 "$TMPBIN/ed_hubbard_spin" selftest
 "$TMPBIN/vmc_triangular" selftest
+"$TMPBIN/vmc_repair_j1j4" selftest
 
 if [ "${1:-}" = "--recompute" ]; then
   echo "=== [2b/7] Full byte-identical C++17 ED + VMC recomputation ==="
@@ -56,11 +58,12 @@ python3 -B "$ROOT/scripts/prove_theorem_1.py"
 echo "=== [4/7] Theorem 2 (Triangular DOS, CSL Chern, Slave-Rotor, Arb EFT audit) ==="
 python3 -B "$ROOT/scripts/prove_theorem_2.py"
 
-echo "=== [5/7] Theorem 3 & Theorem 4 (Independent ED + VMC Python cross-checks) ==="
+echo "=== [5/7] Theorem 3, Theorem 4 & Theorem 5 repair (Independent ED + VMC cross-checks) ==="
 python3 -B "$ROOT/scripts/prove_theorem_3.py"
 python3 -B "$ROOT/scripts/prove_theorem_4.py"
+python3 -B "$ROOT/scripts/prove_theorem_5_repair.py"
 
-echo "=== [6/7] Dynamic literature audit + 32 adversarial tamper tests ==="
+echo "=== [6/7] Dynamic literature audit + 36 adversarial tamper tests ==="
 python3 -B "$ROOT/scripts/audit_literature.py"
 python3 -B "$ROOT/scripts/tamper_tests.py"
 

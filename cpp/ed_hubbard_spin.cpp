@@ -1527,15 +1527,147 @@ static void run_spin_models(const std::string& out_path) {
     std::cout << "Wrote " << out_path << "\n";
 }
 
+static void run_repair24(const std::string& out_path) {
+    // Reviewer repair (Point 3): exact J1-J2-J3-J4 vs pure J1-J4 interpolation at U/t = 9.357113
+    // (where J4/J1 = 0.09, J2/J1 = -0.072, J3/J1 = +0.018 in the permutation basis;
+    //  known 4th-order couplings: MacDonald-Girvin-Yoshioka PRB 37, 9753 (1988);
+    //  Cookmeyer-Motruk-Moore PRL 127, 087201 (2021), arXiv:2103.07438).
+    std::ofstream ofs(out_path);
+    ofs << "{\n  \"engine\": \"ed_hubbard_spin_repair24\",\n";
+
+    // 1. Ns=12 C6v lambda-interpolation overlaps at J4/J1 = 0.09
+    TriTorus T12 = TriTorus::build(2, 2, -2, 4);
+    int kG12 = T12.find_k_index(0.0, 0.0);
+    SpinBasis B12; B12.build(T12, kG12, 6);
+    std::vector<uint32_t> full12 = gen_combs(12, 6);
+    std::unordered_map<uint32_t, int> idx12;
+    for (size_t i = 0; i < full12.size(); ++i) idx12[full12[i]] = static_cast<int>(i);
+    auto occ_sfs_ap = make_slater_spin(T12, 0.0, 0.0, PI, 0.0);
+    auto occ_csl_p = make_slater_spin(T12, PI, -0.5 * PI, 0.0, 0.0);
+    auto occ_csl_m = make_slater_spin(T12, PI, +0.5 * PI, 0.0, 0.0);
+    auto occ_piflux = make_slater_spin(T12, PI, 0.0, 0.0, 0.0);
+
+    std::vector<double> lams = {0.0, 0.25, 0.5, 0.75, 1.0};
+    ofs << "  \"lambda_interp_Ns12_U9357\": [\n";
+    for (size_t i = 0; i < lams.size(); ++i) {
+        double lam = lams[i];
+        SpinParams P{1.0, -0.072 * lam, 0.018 * lam, 0.09};
+        double e1 = 0.0;
+        auto [e0, psi] = lanczos_gs(static_cast<int>(B12.reps.size()), 90,
+                                    [&](const auto& v, auto& o) { spin_matvec(B12, P, v, o); }, &e1, 1e-12);
+        double SK, SM, nn, dk, chi, su2e;
+        measure_spin_obs(B12, psi, SK, SM, nn, dk, chi, su2e);
+        auto full_psi = unpack_spin_vec(B12, psi, full12, idx12);
+        double ov_sfs = projected_overlap_sq(T12, full_psi, full12, occ_sfs_ap);
+        double ov_csl = projected_overlap_sq(T12, full_psi, full12, occ_csl_p)
+                      + projected_overlap_sq(T12, full_psi, full12, occ_csl_m);
+        double ov_pi  = projected_overlap_sq(T12, full_psi, full12, occ_piflux);
+        ofs << "    {\"lambda\": " << fnum(lam, 4)
+            << ", \"J2\": " << fnum(P.J2, 6) << ", \"J3\": " << fnum(P.J3, 6) << ", \"J4\": " << fnum(P.J4_perm, 6)
+            << ", \"E0_per_site\": " << fnum(e0 / 12.0, 12)
+            << ", \"E1_minus_E0_kG\": " << fnum(e1 - e0, 12)
+            << ", \"S_K\": " << fnum(SK, 12) << ", \"S_M\": " << fnum(SM, 12)
+            << ", \"chi_q0\": " << fnum(chi, 12)
+            << ", \"ov2_SFS_AP\": " << fnum(ov_sfs, 10)
+            << ", \"ov2_CSL_2D\": " << fnum(ov_csl, 10)
+            << ", \"ov2_PI_FLUX\": " << fnum(ov_pi, 10)
+            << ", \"su2_err\": " << fnum(su2e, 6)
+            << "}" << (i + 1 < lams.size() ? "," : "") << "\n";
+    }
+    ofs << "  ],\n";
+
+    // 2. Ns=24 (4x6) lambda-interpolation at U/t = 9.357113 (J4/J1 = 0.09)
+    //    (Compute spin_gap on endpoints lambda=0 and 1; reuse lam=0,1 in pure-vs-full table!)
+    TriTorus T24 = TriTorus::build(4, 0, 0, 6);
+    int kG24 = T24.find_k_index(0.0, 0.0);
+    SpinBasis B24; B24.build(T24, kG24, 12);
+    SpinBasis B24_s1; B24_s1.build(T24, kG24, 13);
+    double cache_e0_p9 = 0, cache_sk_p9 = 0, cache_sm_p9 = 0, cache_dk_p9 = 0, cache_ch_p9 = 0;
+    double cache_e0_f9 = 0, cache_sk_f9 = 0, cache_sm_f9 = 0, cache_dk_f9 = 0, cache_ch_f9 = 0;
+    ofs << "  \"lambda_interp_Ns24_4x6_U9357\": [\n";
+    for (size_t i = 0; i < lams.size(); ++i) {
+        double lam = lams[i];
+        SpinParams P{1.0, -0.072 * lam, 0.018 * lam, 0.09};
+        double e1 = 0.0;
+        auto [e0, psi] = lanczos_gs(static_cast<int>(B24.reps.size()), 45,
+                                    [&](const auto& v, auto& o) { spin_matvec(B24, P, v, o); }, &e1, 1e-8);
+        double sg = -1.0;
+        if (i == 0 || i == lams.size() - 1) {
+            auto [es1, _s1] = lanczos_gs(static_cast<int>(B24_s1.reps.size()), 40,
+                                         [&](const auto& v, auto& o) { spin_matvec(B24_s1, P, v, o); }, nullptr, 1e-8);
+            sg = es1 - e0;
+        }
+        double SK, SM, nn, dk, chi, su2e;
+        measure_spin_obs(B24, psi, SK, SM, nn, dk, chi, su2e);
+        if (i == 0) { cache_e0_p9 = e0 / 24.0; cache_sk_p9 = SK; cache_sm_p9 = SM; cache_dk_p9 = dk; cache_ch_p9 = chi; }
+        if (i == lams.size() - 1) { cache_e0_f9 = e0 / 24.0; cache_sk_f9 = SK; cache_sm_f9 = SM; cache_dk_f9 = dk; cache_ch_f9 = chi; }
+        ofs << "    {\"lambda\": " << fnum(lam, 4)
+            << ", \"J2\": " << fnum(P.J2, 6) << ", \"J3\": " << fnum(P.J3, 6) << ", \"J4\": " << fnum(P.J4_perm, 6)
+            << ", \"E0_per_site\": " << fnum(e0 / 24.0, 12)
+            << ", \"E1_minus_E0_kG\": " << fnum(e1 - e0, 12)
+            << ", \"spin_gap_kG\": " << (sg >= 0.0 ? fnum(sg, 12) : "null")
+            << ", \"S_K\": " << fnum(SK, 12) << ", \"S_M\": " << fnum(SM, 12)
+            << ", \"dimer_max\": " << fnum(dk, 12) << ", \"chi_q0\": " << fnum(chi, 12)
+            << "}" << (i + 1 < lams.size() ? "," : "") << "\n";
+        std::cerr << "  Ns24 lam=" << lam << " E/N=" << e0 / 24.0 << " S(K)=" << SK
+                  << " dk=" << dk << " chi=" << chi << "\n" << std::flush;
+    }
+    ofs << "  ],\n";
+
+    // 3. Direct comparison across U/t = 8.5, 9.3571, 10.0, 10.6 (pure J1-J4 vs full SW4 J1-J2-J3-J4)
+    double u9 = std::sqrt(32.0 + 20.0 / (4.0 * 0.09));
+    std::vector<double> us = {8.5, u9, 10.0, 10.6};
+    ofs << "  \"j1j4_vs_full_sw4_Ns24_4x6\": [\n";
+    for (size_t i = 0; i < us.size(); ++i) {
+        double U = us[i];
+        double r4 = 20.0 / (4.0 * U * U - 128.0);
+        double r2 = -0.8 * r4;
+        double r3 = 0.2 * r4;
+        double e0p, SKp, SMp, dkp, chip, e0f, SKf, SMf, dkf, chif;
+        if (std::abs(U - u9) < 1e-9) {
+            e0p = cache_e0_p9; SKp = cache_sk_p9; SMp = cache_sm_p9; dkp = cache_dk_p9; chip = cache_ch_p9;
+            e0f = cache_e0_f9; SKf = cache_sk_f9; SMf = cache_sm_f9; dkf = cache_dk_f9; chif = cache_ch_f9;
+        } else {
+            SpinParams Ppure{1.0, 0.0, 0.0, r4};
+            SpinParams Pfull{1.0, r2, r3, r4};
+            double e1p = 0.0, e1f = 0.0, nnp, nnf, su2p, su2f;
+            auto [ep, psip] = lanczos_gs(static_cast<int>(B24.reps.size()), 45,
+                                         [&](const auto& v, auto& o) { spin_matvec(B24, Ppure, v, o); }, &e1p, 1e-8);
+            auto [ef, psif] = lanczos_gs(static_cast<int>(B24.reps.size()), 45,
+                                         [&](const auto& v, auto& o) { spin_matvec(B24, Pfull, v, o); }, &e1f, 1e-8);
+            measure_spin_obs(B24, psip, SKp, SMp, nnp, dkp, chip, su2p);
+            measure_spin_obs(B24, psif, SKf, SMf, nnf, dkf, chif, su2f);
+            e0p = ep / 24.0; e0f = ef / 24.0;
+        }
+        ofs << "    {\"U\": " << fnum(U, 8)
+            << ", \"J4_over_J1\": " << fnum(r4, 8)
+            << ", \"J2_over_J1\": " << fnum(r2, 8)
+            << ", \"J3_over_J1\": " << fnum(r3, 8)
+            << ", \"pure_E0\": " << fnum(e0p, 12)
+            << ", \"pure_S_K\": " << fnum(SKp, 12) << ", \"pure_S_M\": " << fnum(SMp, 12)
+            << ", \"pure_dimer_max\": " << fnum(dkp, 12) << ", \"pure_chi_q0\": " << fnum(chip, 12)
+            << ", \"full_E0\": " << fnum(e0f, 12)
+            << ", \"full_S_K\": " << fnum(SKf, 12) << ", \"full_S_M\": " << fnum(SMf, 12)
+            << ", \"full_dimer_max\": " << fnum(dkf, 12) << ", \"full_chi_q0\": " << fnum(chif, 12)
+            << "}" << (i + 1 < us.size() ? "," : "") << "\n";
+        std::cerr << "  U=" << U << " r4=" << r4 << " pure_dk=" << dkp << " full_dk=" << dkf
+                  << " pure_SK=" << SKp << " full_SK=" << SKf << "\n" << std::flush;
+    }
+    ofs << "  ]\n}\n";
+    ofs.close();
+    std::cout << "Wrote " << out_path << "\n";
+}
+
 int main(int argc, char** argv) {
     if (argc < 2) {
-        std::cerr << "Usage: ed_hubbard_spin selftest | hubbard12 <out.json> | spin <out.json>\n";
+        std::cerr << "Usage: ed_hubbard_spin selftest | hubbard12 <out.json> | spin <out.json> | repair24 <out.json>\n";
         return 1;
     }
     std::string mode = argv[1];
     if (mode == "selftest") run_selftest();
     else if (mode == "hubbard12" && argc >= 3) run_hubbard12(argv[2]);
     else if (mode == "spin" && argc >= 3) run_spin_models(argv[2]);
+    else if (mode == "repair24" && argc >= 3) run_repair24(argv[2]);
     else {
         std::cerr << "Invalid arguments\n";
         return 1;

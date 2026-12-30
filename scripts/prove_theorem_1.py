@@ -5,6 +5,18 @@ expansion of the half-filled isotropic triangular-lattice Hubbard model:
 
     H = -t sum_{<i,j>, sigma} (c^dag_{i,sigma} c_{j,sigma} + h.c.) + U sum_i n_{i,up} n_{i,dn}
 
+Prior-literature attribution (known couplings, NOT claimed as new):
+  The 4th-order triangular-lattice Hubbard couplings in the Q4 basis,
+    J1 = 4(1 - 7 t^2/U^2) t^2/U,  J2 = 4 t^4/U^3,  J3 = 4 t^4/U^3,  K4 = 80 t^4/U^3,
+  are known results from A. H. MacDonald, S. M. Girvin, and D. Yoshioka,
+  Phys. Rev. B 37, 9753 (1988), and reprinted in T. Cookmeyer, J. Motruk, and
+  J. E. Moore, Phys. Rev. Lett. 127, 087201 (2021), arXiv:2103.07438v2 (p. 4).
+  Here we re-derive them independently in exact Fraction arithmetic, convert to
+  the permutation basis (J1_perm = 4 t^2/U - 128 t^4/U^3, J2_perm = -16 t^4/U^3,
+  J3_perm = 4 t^4/U^3, J4_perm = 20 t^4/U^3), and note explicitly that
+  U/t = 9.3571 is where the bare ratio J4_perm/J1_perm = 0.09 AFTER discarding
+  J2_perm/J1_perm = -0.072 and J3_perm/J1_perm = +0.018.
+
 We derive the EXACT rational coefficients of H_eff = H^(2)/U + H^(3)/U^2 + H^(4)/U^3
 from scratch (zero hand-copied coefficients) using exact Fraction arithmetic via
 graph inclusion-exclusion over EVERY connected edge subset of <= 4 edges on the
