@@ -2,7 +2,7 @@
   "files": {
     "LICENSE-CODE": "bdf6ecba234c05c8d1157f47dd0a0bbab36cabc7b14d2459036dffe7d091ae84",
     "LICENSE-DATA": "23af7d91df631eb9adadeea80434b1295af6d7895a279db7783fb9a80e585318",
-    "README.md": "d947896275dd322d5756f4066a27116ba5d35a8bffdef170eff84801307b1998",
+    "README.md": "bca74a9e78a054d2be3ae4760211905699fee3acded5ce7e89b9b787df863efa",
     "cpp/ed_hubbard_spin.cpp": "4007970d13c1abb458b595ce7293f4e6510cc05037e0fe9bbb4ccfffc02d20ca",
     "cpp/vmc_repair_j1j4.cpp": "e5b2d6ed4d50d0b849a4981f39f9776d8f1f296dd5bef5c8adf6fb57b940bb64",
     "cpp/vmc_triangular.cpp": "d10faf380210f060675ceeca32177b4bce0e666690a91f715bb32fe041d91a3b",
@@ -18,8 +18,8 @@
     "data/results_t4.json": "2f00337dd5f5872d2044d492fa081afa5496e72e3ecf6fe8683e5a919c620b29",
     "data/results_t5_repair.json": "c160642842b4090e9b5186f0125a2c1c9428d8536a591fe1383d2d21769320a9",
     "data/vmc_results.json": "c8ba56d24684c9840c13c35d3f9e3fc583f49aaf0029af14d9e608a891c4dc6a",
-    "log.md": "0451c9189466aa28e9026b26224156cb0e6e8329d7a99d7d10553a409766cd42",
-    "proof.md": "539e1ee637e40aa9a8a549b6b9bc5dbd53a9dbfafc3f6d345c2165175cca3cf3",
+    "log.md": "661b490b31adf5c4d293d99297de0ac1044547a24ad98efea66066494bfb9660",
+    "proof.md": "2768925e3b4176764d4bad2c3634c811472463bf4805b63013312cc196efa48d",
     "scripts/audit_literature.py": "1b6d3fd3e53ae280bc045894b0705b5a8f985fe914dc150ac29a328777d4db13",
     "scripts/check_hygiene.py": "d6348900d8cb0c11d44d0c758e081978f523bb0a6f8bab84952cc258a5335517",
     "scripts/prove_theorem_1.py": "9aed9d6617a24480b2adcf647d4d13011c59bd9820f77959a7282fa7b50a1488",
@@ -28,7 +28,7 @@
     "scripts/prove_theorem_4.py": "37e8ccd5035f285cdf6be849ce0d97840b1a16561ae573a202657415623038be",
     "scripts/prove_theorem_5_repair.py": "d66b8f1957babe0cdacadb04704214155d691ac05dcaf2f5333e88aa7931ae8f",
     "scripts/tamper_tests.py": "78b127741eb5596972400b3a6181de660f82d03b0a77eb06fa067b4912df9b14",
-    "trace/events.jsonl": "afe8162093252641ab05c617bbd67d0b0314c55fd0e3d553acfbd781e9e42e95",
+    "trace/events.jsonl": "2a08f0e2a465fb53de276acf710b5d3172cd21b999cdeec2af216493b848e4ef",
     "verify.sh": "c7067e5dbbc002c6c3b2bd894ef0b7331661cbb4e8f3f4891fa3c10c4ee6ad1c"
   },
   "schema": "pc-manifest/1"
